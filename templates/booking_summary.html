@@ -1,0 +1,44 @@
+{% extends "base.html" %} 
+{% block content %} 
+ 
+<div class="container my-5"> 
+    <h1 class="mb-4">Booking Summary</h1> 
+ 
+    <table class="table table-striped"> 
+        <thead> 
+            <tr> 
+                <th>Ticket</th> 
+                <th>Price each</th> 
+                <th>Quantity</th> 
+                <th>Total</th> 
+            </tr> 
+        </thead> 
+        <tbody> 
+            {% for item in booking_items %} 
+            <tr> 
+                <td>{{ item["ticket_name"] }}</td> 
+                <td>£{{ "%.2f"|format(item["unit_price"]) }}</td> 
+                <td>{{ item["quantity"] }}</td> 
+                <td>£{{ "%.2f"|format(item["total_price"]) }}</td> 
+            </tr> 
+            {% endfor %} 
+        </tbody> 
+        <tfoot> 
+            <tr> 
+                <th colspan="3">Grand total</th> 
+                <th>£{{ "%.2f"|format(grand_total) }}</th> 
+            </tr> 
+        </tfoot> 
+    </table> 
+ 
+    <form method="POST" action="{{ url_for('pay') }}"> 
+        <button type="submit" class="btn btn-success btn-lg"> 
+            Pay 
+        </button> 
+        <a href="{{ url_for('booking') }}" class="btn btn-secondary"> 
+            Change tickets 
+        </a> 
+    </form> 
+</div> 
+ 
+{% endblock %} 

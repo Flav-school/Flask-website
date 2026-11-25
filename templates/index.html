@@ -1,0 +1,183 @@
+{% extends "base.html" %} 
+ 
+{% block content %} 
+ 
+<!-- Hero section --> 
+ 
+<section class="hero-section" 
+         style="--hero-image: url('{{ url_for('static', filename='images/hero.jpg') }}');">
+ 
+    <div class="hero-content"> 
+ 
+        <h1>Discover the Wild at Rigit Zoo</h1> 
+ 
+        <p> 
+            Explore amazing animals, discover new experiences 
+            and enjoy a fantastic family day out. 
+        </p> 
+        {% if session.get('username') %}
+        <a href="/booking" class="btn btn-zoo btn-lg"> 
+            Book Your Visit 
+        </a> 
+        {% else %}
+        <a href="/login" class="btn btn-zoo btn-lg"> 
+            Login to book 
+        </a>
+        {% endif %}
+ 
+    </div> 
+ 
+</section> 
+ 
+ 
+<!-- Welcome section --> 
+ 
+<section class="container my-5"> 
+ 
+    <div class="text-center"> 
+ 
+        <h2>Welcome to RigIt Zoo</h2> 
+ 
+        <p class="lead"> 
+            Come and discover an incredible range of animals 
+            from around the world. 
+        </p> 
+ 
+    </div> 
+ 
+</section> 
+
+<!-- Animal section --> 
+ 
+<section class="container my-5"> 
+ 
+    <h2 class="text-center mb-4"> 
+        Meet Our Animals 
+    </h2> 
+ 
+    <div class="row g-4"> 
+ 
+        <!-- Lion card --> 
+ 
+        <div class="col-md-4"> 
+ 
+            <div class="card animal-card h-100"> 
+ 
+                <img src="/static/images/lion.jpg" 
+                     class="card-img-top" 
+                     alt="Lion"> 
+ 
+                <div class="card-body"> 
+ 
+                    <h5 class="card-title">African Lion</h5> 
+ 
+                    <p class="card-text"> 
+                        Discover the king of the jungle 
+                        and learn about these incredible animals. 
+                    </p> 
+ 
+                    <a href="{{ url_for('animal', animal_id=1) }}" 
+                       class="btn btn-zoo"> 
+                        Find Out More 
+                    </a> 
+ 
+ 
+                </div> 
+ 
+            </div> 
+ 
+        </div> 
+ 
+ 
+        <!-- Elephant card --> 
+ 
+        <div class="col-md-4"> 
+ 
+            <div class="card animal-card h-100"> 
+ 
+                <img src="/static/images/elephant.jpg" 
+                     class="card-img-top" 
+                     alt="Elephant"> 
+ 
+                <div class="card-body"> 
+ 
+                    <h5 class="card-title">African Elephant</h5> 
+ 
+                    <p class="card-text"> 
+                        Learn about the world's largest 
+                        land animals. 
+                    </p> 
+ 
+                    <a href="{{ url_for('animal', animal_id=2) }}" 
+                       class="btn btn-zoo"> 
+                        Find Out More 
+                    </a> 
+ 
+                </div> 
+ 
+            </div> 
+ 
+        </div> 
+ 
+ 
+        <!-- Giraffe card --> 
+ 
+        <div class="col-md-4"> 
+ 
+            <div class="card animal-card h-100"> 
+ 
+                <img src="/static/images/giraffe.jpg" 
+                     class="card-img-top" 
+                     alt="Giraffe"> 
+ 
+                <div class="card-body"> 
+ 
+                    <h5 class="card-title">Giraffe</h5> 
+ 
+                    <p class="card-text"> 
+                        Discover how giraffes use their 
+                        incredible height to survive. 
+                    </p> 
+ 
+                    <a href="{{ url_for('animal', animal_id=3) }}" 
+                    class="btn btn-zoo"> 
+                     Find Out More 
+                 </a> 
+
+
+                    </a> 
+ 
+                </div> 
+ 
+            </div> 
+ 
+        </div> 
+ 
+    </div> 
+ 
+</section>
+ 
+{% endblock %} 
+
+
+
+
+<!-- Old page code -->
+<!--
+    <h1>Rigit zoo animals</h1>
+    <p>My zoo has lots of animals</p>
+
+    <a href="https://www.ecosia.org/images?q=lions">
+        <h2>
+            We have lions
+        </h2>
+    </a>
+    <img src="https://tse3.mm.bing.net/th/id/OIP.aBsdv0msRhOiKA6ucxSUcgHaE8?r=0&pid=Api" width ="30%">
+
+    <h2>We have zebras</h2>
+    <img src="https://tse2.mm.bing.net/th/id/OIP.JsNTkOeJ8bQQ6Kqg2EDynwHaFj?r=0&pid=Api" width ="30%">
+
+    <h2>We have gorillas</h2>
+    <img src="https://tse1.mm.bing.net/th/id/OIP.40adnNJUCAFTXFlC8inelAHaG8?r=0&pid=Api" width ="30%">
+-->
+    

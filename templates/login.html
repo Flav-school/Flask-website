@@ -1,0 +1,26 @@
+{% extends "base.html" %} 
+ 
+{% block content %}
+
+    <h1 class="text-center mb-4"> 
+        Login 
+    </h1>
+    <div class="form-container">
+        {% if error %} 
+        <p class="error" style="color: rgb(0, 0, 0);">{{ error }}</p>  
+        {% endif %}
+        <form action="/login" method="POST" style="max-width: 250px; color: rgb(0, 0, 0); text-align: center;">
+            <!-- Line break (<br>) puts the input directly under the label -->
+            <label for="username" style="width: 150%;">Username</label><br>
+            <input type="text" name="username" id="username" style="margin-bottom: 15px; width: 150%;"><br>
+        
+            <label for="password" style="width: 150%;">Password</label><br>
+            <input type="password" name="password" id="password" style="margin-bottom: 15px; width: 150%;"><br>
+
+        
+            <button type="Login" style="width: 150%;">Submit</button>
+        </form>
+    </div>
+    <p id="output"></p> 
+ 
+{% endblock %}

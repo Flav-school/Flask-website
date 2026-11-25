@@ -1,0 +1,13 @@
+{% extends "base.html" %} 
+ 
+{% block content %} 
+ 
+<section class="hero-section" 
+         style="--hero-image: url('{{ url_for('static', filename=hero_image) }}');">
+    <div class="hero-content"> 
+        <h1>{{ title }}</h1> 
+        <p>{{ subtitle }}</p> 
+    </div> 
+</section> 
+ 
+{% endblock %} 
