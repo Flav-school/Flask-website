@@ -325,5 +325,6 @@ def logout():
     return redirect(url_for('index'))
 
 if __name__ == "__main__": 
-    app.run(debug=True) 
+    # app.run(debug=True)
+    app.run(host="10.4.162.25", port=5000, debug=True) 
 
